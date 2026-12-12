@@ -18,11 +18,11 @@ const research = [
       },
       {
         text: '[ChartAccessMobile, W4A 2026]', // 引用文本
-        link: './papers/W4A2026-1.pdf', // 引用链接
+        link: './papers/W4A2026-ChartAccessMobile.pdf', // 引用链接
       },
       {
         text: '[GUI Component Description for BVI Users, W4A 2026]', // 引用文本
-        link: './papers/W4A2026-2.pdf', // 引用链接
+        link: './papers/W4A2026-GUI-CD.pdf', // 引用链接
       },
       {
         text: '[Web Accessibility Audit with MLLM Copilots, AAAI 2026 AISI]', // 引用文本
