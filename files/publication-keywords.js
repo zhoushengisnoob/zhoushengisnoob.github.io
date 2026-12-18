@@ -1,6 +1,8 @@
 // Curated from the title, abstract, and method description of each local PDF.
 // File names are stable identifiers shared by the bilingual static pages.
 window.PUBLICATION_KEYWORDS = Object.freeze({
+  "ICLR2027-ReAlloc": ["2027", "large-language-models", "post-training", "objective-weighting"],
+  "ICLR2027-VideoPursuit": ["2027", "visual-understanding", "video-understanding", "agent-reasoning", "retrieval"],
   "EMNLP2026-DocCoB": ["latest", "visual-understanding", "document-understanding", "multimodal", "reasoning"],
   "EMNLP2026-MaSVQA": ["latest", "visual-understanding", "visual-question-answering", "multimodal", "knowledge-reasoning"],
   "AAAI2026-GRASP.pdf": ["latest", "accessibility", "web-accessibility", "multimodal", "llm"],
