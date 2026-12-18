@@ -90,17 +90,22 @@
   <script src="./files/publication-keywords.js"></script>
   <script>
     const publications = [...document.querySelectorAll('.pub')];
+    const latestYears = new Set(['2026', '2027']);
     publications.forEach((publication) => {
+      const year = publication.querySelector('.pub-year');
+      publication.dataset.year = year.textContent.trim();
       const actions = publication.querySelector('.publication-actions');
-      if (actions) publication.querySelector('.pub-year').append(actions);
+      if (actions) year.append(actions);
       const paperLink = publication.querySelector('.publication-actions a[href$=".pdf"]');
       const paperId = publication.dataset.paper || paperLink?.getAttribute('href').split('/').pop();
-      publication.dataset.tags = (window.PUBLICATION_KEYWORDS[paperId] || []).join(' ');
+      publication.dataset.tags = (window.PUBLICATION_KEYWORDS?.[paperId] || []).join(' ');
     });
     const filterPublications = (filter) => {
       document.querySelectorAll('[data-filter]').forEach((item) => item.setAttribute('aria-pressed', item.dataset.filter === filter));
       publications.forEach((publication) => {
-        publication.hidden = !publication.dataset.tags.split(' ').includes(filter);
+        publication.hidden = filter === 'latest'
+          ? !latestYears.has(publication.dataset.year)
+          : !publication.dataset.tags.split(' ').includes(filter);
         publication.classList.remove('is-first-visible');
       });
       publications.find((publication) => !publication.hidden)?.classList.add('is-first-visible');
